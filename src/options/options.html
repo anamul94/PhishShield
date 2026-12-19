@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>PhishShield settings</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <h1>PhishShield settings</h1>
+    <label
+      >Google Safe Browsing API key
+      <input id="apiKey" type="password" autocomplete="off" spellcheck="false" />
+    </label>
+    <div class="row">
+      <button id="test">Test key</button>
+      <span id="test-result" role="status"></span>
+    </div>
+    <label class="check"
+      ><input id="showSafeMarkers" type="checkbox" /> Show a subtle marker on links with no known
+      threats</label
+    >
+    <label class="check"
+      ><input id="clickGuard" type="checkbox" /> Warn before opening unsafe links (click
+      guard)</label
+    >
+    <label class="check"
+      ><input id="scanPlainText" type="checkbox" /> Scan plain-text URLs in page text</label
+    >
+    <label
+      >Domain allowlist (one per line; never checked)
+      <textarea id="allowlist" rows="5" spellcheck="false"></textarea>
+    </label>
+    <label
+      >Cache "no known threats" results for (minutes)
+      <input id="noMatchTtlMin" type="number" min="1" max="1440" />
+    </label>
+    <div class="row">
+      <button id="save" class="primary">Save</button>
+      <button id="clear">Clear cache</button>
+      <span id="status" role="status"></span>
+    </div>
+    <p class="muted">
+      <a
+        href="https://developers.google.com/safe-browsing/v4/advisory"
+        target="_blank"
+        rel="noopener noreferrer"
+        >Advisory provided by Google</a
+      >
+    </p>
+    <script src="options.js"></script>
+  </body>
+</html>

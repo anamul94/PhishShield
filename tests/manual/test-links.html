@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>PhishShield manual test page</title>
+  </head>
+  <body>
+    <h1>PhishShield manual test page</h1>
+    <p>
+      Serve over http (content scripts don't run on file://):
+      <code>python3 -m http.server 8000 --directory tests/manual</code>, then open
+      http://localhost:8000/test-links.html
+    </p>
+
+    <h2>Should be flagged (Google's test site)</h2>
+    <ul>
+      <li><a href="https://testsafebrowsing.appspot.com/s/phishing.html">Phishing</a></li>
+      <li><a href="https://testsafebrowsing.appspot.com/s/malware.html">Malware</a></li>
+      <li><a href="https://testsafebrowsing.appspot.com/s/unwanted.html">Unwanted software</a></li>
+    </ul>
+
+    <h2>Wrapped (should be flagged via the real target)</h2>
+    <ul>
+      <li>
+        <a
+          href="https://www.google.com/url?q=https%3A%2F%2Ftestsafebrowsing.appspot.com%2Fs%2Fphishing.html&sa=D"
+          >Google redirect</a
+        >
+      </li>
+      <li>
+        <a
+          href="https://nam02.safelinks.protection.outlook.com/?url=https%3A%2F%2Ftestsafebrowsing.appspot.com%2Fs%2Fmalware.html&data=x"
+          >Outlook Safe Links</a
+        >
+      </li>
+      <li>
+        <a
+          href="https://l.facebook.com/l.php?u=https%3A%2F%2Ftestsafebrowsing.appspot.com%2Fs%2Funwanted.html"
+          >Facebook redirect</a
+        >
+      </li>
+    </ul>
+
+    <h2>Plain text (collected and checked; appears in the popup list)</h2>
+    <p>Unlinked URL: https://testsafebrowsing.appspot.com/s/phishing.html and www.example.com.</p>
+
+    <h2>Form target</h2>
+    <form action="https://testsafebrowsing.appspot.com/s/malware.html" method="post">
+      <button type="button">Fake login form</button>
+    </form>
+
+    <h2>Normal / ignored</h2>
+    <ul>
+      <li><a href="https://www.wikipedia.org/">Wikipedia</a></li>
+      <li><a href="https://example.com/">example.com</a></li>
+      <li><a href="#top">Anchor (ignored)</a></li>
+      <li><a href="mailto:a@b.com">mailto (ignored)</a></li>
+      <li><a href="http://192.168.1.1/">Private IP (ignored)</a></li>
+    </ul>
+
+    <h2>Dynamic</h2>
+    <p>A phishing link is added 3 seconds after load (MutationObserver test).</p>
+    <div id="dyn"></div>
+    <script>
+      setTimeout(() => {
+        const a = document.createElement('a');
+        a.href = 'https://testsafebrowsing.appspot.com/s/phishing.html?dynamic=1';
+        a.textContent = 'Dynamically added phishing link';
+        document.getElementById('dyn').append(a);
+      }, 3000);
+    </script>
+  </body>
+</html>

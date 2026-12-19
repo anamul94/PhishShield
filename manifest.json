@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "PhishShield",
+  "version": "0.1.0",
+  "description": "Checks links on the page against Google Safe Browsing and flags known threats.",
+  "permissions": ["storage", "activeTab", "scripting"],
+  "host_permissions": ["https://safebrowsing.googleapis.com/*"],
+  "background": { "service_worker": "background/service-worker.js", "type": "module" },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["content/collector.js"],
+      "css": ["content/content.css"],
+      "run_at": "document_idle",
+      "all_frames": true,
+      "match_about_blank": true
+    }
+  ],
+  "action": { "default_popup": "popup/popup.html", "default_title": "PhishShield" },
+  "options_page": "options/options.html"
+}

@@ -1,0 +1,47 @@
+body {
+  max-width: 520px;
+  margin: 24px auto;
+  font:
+    14px/1.4 system-ui,
+    sans-serif;
+  color: #202124;
+}
+label {
+  display: block;
+  margin: 12px 0;
+}
+label.check {
+  margin: 6px 0;
+}
+input[type='password'],
+input[type='number'],
+textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 4px;
+  padding: 6px;
+  font: inherit;
+}
+.row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: 12px 0;
+}
+button {
+  font: inherit;
+  padding: 6px 14px;
+  cursor: pointer;
+}
+button.primary {
+  background: #1a73e8;
+  color: #fff;
+  border: 1px solid #1a73e8;
+  border-radius: 4px;
+}
+.muted,
+.muted a {
+  color: #5f6368;
+  font-size: 12px;
+}

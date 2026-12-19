@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>PhishShield</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <h1>PhishShield</h1>
+    <div id="nokey" class="banner" hidden>
+      <p>Add your Google Safe Browsing API key to start checking links.</p>
+      <button id="open-options">Open settings</button>
+    </div>
+    <div id="progress" hidden>
+      <progress id="bar" max="1" value="0"></progress>
+      <span id="progress-text"></span>
+    </div>
+    <dl class="totals">
+      <div>
+        <dt>Found</dt>
+        <dd id="n-found">0</dd>
+      </div>
+      <div>
+        <dt>Checked</dt>
+        <dd id="n-checked">0</dd>
+      </div>
+      <div class="bad">
+        <dt>Unsafe</dt>
+        <dd id="n-unsafe">0</dd>
+      </div>
+      <div>
+        <dt>Errors</dt>
+        <dd id="n-error">0</dd>
+      </div>
+      <div>
+        <dt>Skipped</dt>
+        <dd id="n-skipped">0</dd>
+      </div>
+    </dl>
+    <p id="none" class="muted" hidden>No known threats found among checked links.</p>
+    <ul id="unsafe-list"></ul>
+    <details id="all">
+      <summary id="all-summary">All extracted links</summary>
+      <ul id="all-list"></ul>
+    </details>
+    <button id="rescan">Re-scan page</button>
+    <footer>
+      <a
+        href="https://developers.google.com/safe-browsing/v4/advisory"
+        target="_blank"
+        rel="noopener noreferrer"
+        >Advisory provided by Google</a
+      >
+    </footer>
+    <script src="popup.js"></script>
+  </body>
+</html>

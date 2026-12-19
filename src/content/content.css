@@ -1,0 +1,19 @@
+a.phishshield-unsafe::after {
+  content: '\26A0';
+  display: inline;
+  margin-left: 0.25em;
+  color: #d93025;
+  font-size: 0.9em;
+  font-style: normal;
+  font-weight: bold;
+  text-decoration: none;
+}
+a.phishshield-ok::after {
+  content: '\25CF';
+  display: inline;
+  margin-left: 0.25em;
+  color: #9aa0a6;
+  font-size: 0.5em;
+  vertical-align: middle;
+  text-decoration: none;
+}

@@ -1,0 +1,108 @@
+body {
+  width: 340px;
+  margin: 12px;
+  font:
+    13px/1.4 system-ui,
+    sans-serif;
+  color: #202124;
+}
+h1 {
+  font-size: 16px;
+  margin: 0 0 8px;
+}
+.banner {
+  background: #fef7e0;
+  border: 1px solid #f9ab00;
+  border-radius: 6px;
+  padding: 8px;
+  margin-bottom: 8px;
+}
+.banner p {
+  margin: 0 0 6px;
+}
+.totals {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+  margin: 0 0 8px;
+  text-align: center;
+}
+.totals dt {
+  font-size: 11px;
+  color: #5f6368;
+}
+.totals dd {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+.bad dd {
+  color: #d93025;
+}
+.muted {
+  color: #5f6368;
+}
+ul {
+  list-style: none;
+  margin: 0 0 8px;
+  padding: 0;
+  max-height: 220px;
+  overflow: auto;
+}
+li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 0;
+  border-bottom: 1px solid #eee;
+}
+li .threat {
+  color: #d93025;
+  font-weight: 600;
+  flex: none;
+}
+li code {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+}
+button {
+  font: inherit;
+  padding: 4px 10px;
+  cursor: pointer;
+}
+#rescan {
+  width: 100%;
+  padding: 6px;
+}
+footer {
+  margin-top: 10px;
+  font-size: 11px;
+}
+footer a {
+  color: #5f6368;
+}
+#progress {
+  margin-bottom: 8px;
+}
+#progress progress {
+  width: 100%;
+}
+#all {
+  margin-bottom: 8px;
+}
+#all ul {
+  max-height: 160px;
+}
+li .st {
+  flex: none;
+  font-size: 11px;
+  color: #5f6368;
+  min-width: 64px;
+}
+li .st.unsafe {
+  color: #d93025;
+  font-weight: 600;
+}
