@@ -1,5 +1,5 @@
 import type { Settings } from '../lib/settings';
-import { detectLookalike, type Lookalike } from '../lib/lookalike';
+import { describeLookalike, detectLookalike, type Lookalike } from '../lib/lookalike';
 import { extractUrls } from '../lib/url-normalize';
 import { ADVISORY_URL, threatLabel, type Verdict } from '../lib/types';
 
@@ -67,7 +67,7 @@ export function annotate() {
       return mark(
         a,
         'lookalike',
-        `PhishShield: this domain looks like ${look.brand} (${look.reason}). Google Safe Browsing has no record of it. Verify before clicking.`,
+        `PhishShield: this domain ${describeLookalike(look)}. Google Safe Browsing has no record of it. Verify before clicking.`,
       );
     const ok = opts.showSafe && vs.length > 0 && vs.every((v) => v?.status === 'no_known_threat');
     mark(a, ok ? 'ok' : '', 'PhishShield: no known threats found by Google Safe Browsing.');

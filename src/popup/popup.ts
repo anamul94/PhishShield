@@ -1,4 +1,4 @@
-import { detectLookalike } from '../lib/lookalike';
+import { describeLookalike, detectLookalike } from '../lib/lookalike';
 import { getSettings } from '../lib/settings';
 import { tabKey, threatLabel, type RescanMessage, type TabState } from '../lib/types';
 
@@ -68,10 +68,10 @@ async function render() {
       const li = document.createElement('li');
       const tag = document.createElement('span');
       tag.className = 'look';
-      tag.textContent = '≈ ' + l.brand;
+      tag.textContent = '≈ ' + (l.brand || 'digit swap');
       const code = document.createElement('code');
       code.textContent = short(v.url);
-      code.title = `${v.url} (${l.reason})`;
+      code.title = `${v.url} (${describeLookalike(l)})`;
       li.append(tag, code);
       return li;
     }),

@@ -13,6 +13,10 @@ describe('detectLookalike', () => {
     expect(brand('https://microsoft-login.com/')).toBe('microsoft.com');
     expect(brand('https://paypal.com.secure-login.example/')).toBe('paypal.com');
   });
+  it('flags digit-for-letter swaps even for unlisted brands', () => {
+    expect(brand('https://www.prothomal0.com/')).toBe('prothomalo.com');
+    expect(detectLookalike('https://examp1e.com/')?.reason).toMatch(/digit/);
+  });
   it('flags Unicode homoglyphs (punycode)', () => {
     expect(brand(new URL('https://microsоft.com/').href)).toBe('microsoft.com'); // Cyrillic о
   });
@@ -23,6 +27,7 @@ describe('detectLookalike', () => {
       'https://microsoftonline.com/',
       'https://www.google.co.uk/',
       'https://example.com/',
+      'https://www.prothomalo.com/',
       'https://wikipedia.org/',
       'https://github.com/',
     ])

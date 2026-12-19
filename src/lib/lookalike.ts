@@ -28,12 +28,17 @@ const BRANDS: Record<string, string[]> = {
   bankofamerica: ['bankofamerica.com'],
   fedex: ['fedex.com'],
   coinbase: ['coinbase.com'],
+  prothomalo: ['prothomalo.com'],
+  bkash: ['bkash.com'],
+  nagad: ['nagad.com.bd'],
+  daraz: ['daraz.com.bd'],
+  thedailystar: ['thedailystar.net'],
   binance: ['binance.com'],
 };
 const LEGIT = new Set(Object.values(BRANDS).flat());
 
 export interface Lookalike {
-  brand: string; // the real domain being imitated
+  brand: string; // the real domain being imitated; '' when no specific brand is known
   reason: string;
 }
 
@@ -129,6 +134,9 @@ function registrable(host: string): string {
 }
 
 /** Does this URL's host imitate a well-known brand? Heuristic: expect some false positives. */
+export const describeLookalike = (l: Lookalike) =>
+  l.brand ? `looks like ${l.brand} (${l.reason})` : l.reason;
+
 export function detectLookalike(url: string): Lookalike | null {
   let host: string;
   try {
@@ -156,6 +164,11 @@ export function detectLookalike(url: string): Lookalike | null {
       if (name.length >= 5 && v.split('-').includes(name))
         return { brand: real, reason: 'brand name inside a different domain' };
     }
+  }
+  // Generic: a 0/1 squeezed between letters (prothomal0.com) is a classic o/l/i swap, even for brands we don't list.
+  // shortcut: legitimate names such as "web3" can trip this; only 0/1 flanked by letters are considered.
+  if (/[a-z][01][a-z]|[a-z]{4,}[01]$/.test(label)) {
+    return { brand: '', reason: 'a digit is used in place of a letter' };
   }
   return null;
 }
