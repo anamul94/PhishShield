@@ -106,3 +106,13 @@ li .st.unsafe {
   color: #d93025;
   font-weight: 600;
 }
+h2 {
+  font-size: 13px;
+  margin: 8px 0 2px;
+  color: #b06000;
+}
+li .look {
+  color: #b06000;
+  font-weight: 600;
+  flex: none;
+}

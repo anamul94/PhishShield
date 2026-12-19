@@ -1,4 +1,5 @@
 import type { Settings } from '../lib/settings';
+import { detectLookalike, type Lookalike } from '../lib/lookalike';
 import { extractUrls } from '../lib/url-normalize';
 import { ADVISORY_URL, threatLabel, type Verdict } from '../lib/types';
 
@@ -23,11 +24,11 @@ const unsafeOf = (a: Element) =>
     .map((u) => verdicts.get(u))
     .find((v) => v?.status === 'unsafe');
 
-function mark(a: HTMLElement, want: 'unsafe' | 'ok' | '', v?: Verdict) {
+function mark(a: HTMLElement, want: 'unsafe' | 'lookalike' | 'ok' | '', tip = '') {
   const cur = a.dataset.phishshield ?? '';
   if (cur === want && (!want || a.classList.contains('phishshield-' + want))) return;
   if (!cur) a.dataset.phishshieldTitle = a.getAttribute('title') ?? '';
-  a.classList.remove('phishshield-unsafe', 'phishshield-ok');
+  a.classList.remove('phishshield-unsafe', 'phishshield-lookalike', 'phishshield-ok');
   if (!want) {
     if (a.dataset.phishshieldTitle) a.setAttribute('title', a.dataset.phishshieldTitle);
     else a.removeAttribute('title');
@@ -37,20 +38,39 @@ function mark(a: HTMLElement, want: 'unsafe' | 'ok' | '', v?: Verdict) {
   }
   a.classList.add('phishshield-' + want);
   a.dataset.phishshield = want;
-  a.title =
-    want === 'unsafe'
-      ? `PhishShield: Google Safe Browsing reports this link as ${threatLabel(v?.threatType)}. Advisory provided by Google.`
-      : 'PhishShield: no known threats found by Google Safe Browsing.';
+  a.title = tip;
 }
+
+const lookalikes = new Map<string, Lookalike | null>();
+const lookalikeOf = (a: Element): Lookalike | null => {
+  for (const u of urlsOf(a)) {
+    if (!lookalikes.has(u)) lookalikes.set(u, detectLookalike(u));
+    const l = lookalikes.get(u);
+    if (l) return l;
+  }
+  return null;
+};
 
 /** (Re)apply markers to every link; cheap and idempotent, so it also repairs webmail re-renders. */
 export function annotate() {
   document.querySelectorAll<HTMLElement>('a[href]').forEach((a) => {
     const vs = urlsOf(a).map((u) => verdicts.get(u));
     const bad = vs.find((v) => v?.status === 'unsafe');
-    const ok =
-      !bad && opts.showSafe && vs.length > 0 && vs.every((v) => v?.status === 'no_known_threat');
-    mark(a, bad ? 'unsafe' : ok ? 'ok' : '', bad);
+    if (bad)
+      return mark(
+        a,
+        'unsafe',
+        `PhishShield: Google Safe Browsing reports this link as ${threatLabel(bad.threatType)}. Advisory provided by Google.`,
+      );
+    const look = lookalikeOf(a);
+    if (look)
+      return mark(
+        a,
+        'lookalike',
+        `PhishShield: this domain looks like ${look.brand} (${look.reason}). Google Safe Browsing has no record of it. Verify before clicking.`,
+      );
+    const ok = opts.showSafe && vs.length > 0 && vs.every((v) => v?.status === 'no_known_threat');
+    mark(a, ok ? 'ok' : '', 'PhishShield: no known threats found by Google Safe Browsing.');
   });
 }
 

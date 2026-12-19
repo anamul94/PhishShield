@@ -29,6 +29,7 @@ Without a key, PhishShield makes no requests and the popup asks you to add one.
 - Browse normally. Pages are scanned about half a second after they load and again as new content appears (for example when you open an email in Gmail).
 - **Unsafe links** get a red ⚠ after them. Hover for the reason, for example "Google Safe Browsing reports this link as Phishing."
 - **Clicking an unsafe link** opens a warning. **Go back** is the default. **Proceed anyway** continues to the link.
+- **Amber ⚠ = possible lookalike domain.** The name imitates a known brand, but Google has no record of it. It's a heuristic and can be wrong, so check the address before clicking. These are listed in the popup under "Possible lookalike domains" and don't count toward the badge.
 - The **badge** on the toolbar icon shows how many unsafe links are on the current tab.
 
 ### The popup

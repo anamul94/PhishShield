@@ -17,3 +17,13 @@ a.phishshield-ok::after {
   vertical-align: middle;
   text-decoration: none;
 }
+a.phishshield-lookalike::after {
+  content: '\26A0';
+  display: inline;
+  margin-left: 0.25em;
+  color: #f9ab00;
+  font-size: 0.9em;
+  font-style: normal;
+  font-weight: bold;
+  text-decoration: none;
+}

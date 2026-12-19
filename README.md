@@ -9,6 +9,7 @@ A Chrome extension (Manifest V3) that finds every link on the page you're readin
 - Collects links from `<a>`, `<area>`, form targets and plain-text URLs in the page text.
 - Works in webmail: watches for DOM changes, so newly opened emails are scanned without a reload. It also scans inside iframes.
 - Unwraps redirect links (Google, Outlook Safe Links, Facebook, generic `?url=` style) and checks both the wrapper and the real target.
+- **Lookalike domains:** amber marker for hosts that imitate big brands (`micr0sft.com`, `micros-oft.com`, homoglyphs, `paypal.com.evil.example`). This is a local heuristic, separate from Google's verdict.
 - Red marker plus tooltip on unsafe links, and a "Go back / Proceed anyway" click guard.
 - Toolbar badge with the unsafe count, and a popup with live scan progress, totals, every extracted link and a "Copy URL" button.
 - Batching (500 URLs per request), retries with backoff, and a 10,000-entry LRU cache with TTLs, so revisits are fast.

@@ -1,3 +1,4 @@
+import { detectLookalike } from '../lib/lookalike';
 import { getSettings } from '../lib/settings';
 import { tabKey, threatLabel, type RescanMessage, type TabState } from '../lib/types';
 
@@ -56,6 +57,25 @@ async function render() {
   $('n-error').textContent = String(count('error'));
   $('n-skipped').textContent = String(count('skipped'));
   $('none').hidden = !(settings.apiKey && all.length && !pending && !unsafe.length);
+
+  const looks = all.flatMap((v) => {
+    const l = v.status === 'unsafe' ? null : detectLookalike(v.url);
+    return l ? [{ v, l }] : [];
+  });
+  $('look').hidden = !looks.length;
+  $('look-list').replaceChildren(
+    ...looks.map(({ v, l }) => {
+      const li = document.createElement('li');
+      const tag = document.createElement('span');
+      tag.className = 'look';
+      tag.textContent = '≈ ' + l.brand;
+      const code = document.createElement('code');
+      code.textContent = short(v.url);
+      code.title = `${v.url} (${l.reason})`;
+      li.append(tag, code);
+      return li;
+    }),
+  );
 
   const list = $('unsafe-list');
   list.replaceChildren(
